@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Sidebar from "./components/layout/Sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,16 +19,42 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+  children
+} : { 
+  children: React.ReactNode 
+}) {
+  
+  const displaySidebar = true; // Set this to false to hide the sidebar
+
+  const generateMenuItems = () => {
+    // This function can be used to generate menu items dynamically if needed
+    // For now, it returns a static list of menu items
+    // You can replace this with dynamic logic as needed
+    // URL, db, files...
+    console.log("Generating menu items...");
+    return ["Home", "About", "Contact"];
+  };
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="w-full bg-gray-700 p-4">
+          <h1 className="text-3xl font-bold">
+            Welcome to Next.js!
+          </h1>
+        </header>
+        {displaySidebar ? (
+          <div className="flex flex-1">
+            <Sidebar menuItems={generateMenuItems()} />
+            <main className="flex-1 p-4">{children}</main>
+          </div>
+        ) : (
+          <main className="flex-1 p-4">{children}</main>
+        )}
+      </body>
     </html>
   );
 }
